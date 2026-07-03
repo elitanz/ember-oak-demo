@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ember &amp; Oak — Wood-Fired Pizzeria | Minneapolis, MN</title>
+<meta name="description" content="Ember &amp; Oak is a wood-fired pizzeria in Minneapolis serving 900° oak-fired pizzas on 48-hour sourdough. Dine in, carry out, private events." />
+<!-- Open Graph -->
+<meta property="og:type" content="restaurant" />
+<meta property="og:title" content="Ember &amp; Oak — Wood-Fired Pizzeria" />
+<meta property="og:description" content="900° oak-fired pizzas on 48-hour sourdough, in the heart of Minneapolis." />
+<meta property="og:image" content="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1200&q=80&auto=format&fit=crop" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Work+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<!-- JSON-LD structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Ember & Oak",
+  "servesCuisine": "Wood-Fired Pizza",
+  "priceRange": "$$",
+  "telephone": "+1-612-555-0142",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "1200 Washington Ave S",
+    "addressLocality": "Minneapolis",
+    "addressRegion": "MN",
+    "postalCode": "55415",
+    "addressCountry": "US"
+  },
+  "openingHours": ["Tu-Th 16:00-22:00", "Fr-Sa 16:00-23:00", "Su 16:00-21:00"],
+  "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1200&q=80&auto=format&fit=crop"
+}
+</script>
+<style>
+/* ============ Ember & Oak — design tokens ============ */
+:root{
+  --char:#150F0C;        /* charred near-black */
+  --char-2:#1F1712;      /* warm dark panel */
+  --cream:#F6EFE1;       /* warm paper */
+  --cream-2:#EFE5D2;
+  --ember:#E4562C;       /* ember orange */
+  --ember-2:#F5883C;     /* flame */
+  --oak:#9A6A44;         /* oak brown */
+  --ash:#C7B9A4;         /* ash / muted warm */
+  --muted:#8C8175;
+  --line:rgba(246,239,225,.14);
+  --shadow:0 30px 70px -34px rgba(0,0,0,.6);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --sans:"Work Sans",system-ui,sans-serif;
+  --disp:"Bricolage Grotesque",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--char);
+  color:var(--cream);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3{font-family:var(--disp);font-weight:800;line-height:1.02;letter-spacing:-.02em}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.eyebrow{
+  font-size:12px;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--ember-2);font-weight:600;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  font-weight:600;font-size:15px;letter-spacing:.01em;
+  padding:14px 26px;border-radius:999px;cursor:pointer;border:0;
+  transition:transform .3s var(--ease),background .3s,color .3s,box-shadow .3s;
+}
+.btn-ember{background:var(--ember);color:#fff;box-shadow:0 10px 30px -10px rgba(228,86,44,.6)}
+.btn-ember:hover{transform:translateY(-2px);background:var(--ember-2)}
+.btn-ghost{background:transparent;color:var(--cream);border:1px solid var(--line)}
+.btn-ghost:hover{background:rgba(246,239,225,.08);transform:translateY(-2px)}
+
+/* ============ NAV (solidifies on scroll) ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 28px;transition:background .4s var(--ease),padding .4s var(--ease),box-shadow .4s,border-color .4s;
+  border-bottom:1px solid transparent;
+}
+.nav.solid{
+  background:rgba(21,15,12,.86);backdrop-filter:blur(14px);
+  padding:13px 28px;border-bottom:1px solid var(--line);
+  box-shadow:0 10px 40px -20px rgba(0,0,0,.8);
+}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--disp);font-weight:800;font-size:21px;letter-spacing:-.01em}
+.brand .mark{
+  width:34px;height:34px;border-radius:9px;flex:none;
+  background:radial-gradient(120% 120% at 30% 20%,var(--ember-2),var(--ember) 55%,#8f2d15);
+  display:grid;place-items:center;font-size:17px;box-shadow:0 6px 16px -6px rgba(228,86,44,.7);
+}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{font-size:14.5px;font-weight:500;color:var(--ash);position:relative;transition:color .25s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--ember);transition:width .3s var(--ease)}
+.nav-links a:hover{color:var(--cream)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{display:flex;align-items:center;gap:12px}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
+.hamburger span{width:24px;height:2px;background:var(--cream);transition:.3s}
+
+/* ============ HERO — one still photo, minimal text ============ */
+.hero{position:relative;height:100svh;min-height:620px;display:flex;align-items:flex-end;overflow:hidden}
+.hero-img{position:absolute;inset:0;z-index:0}
+.hero-img img{width:100%;height:120%;object-fit:cover;will-change:transform}
+.hero-img::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(21,15,12,.45) 0%,rgba(21,15,12,.15) 35%,rgba(21,15,12,.75) 78%,var(--char) 100%);}
+.hero-inner{position:relative;z-index:2;width:100%;padding-bottom:9vh}
+.hero h1{font-size:clamp(46px,8.5vw,112px);max-width:14ch;text-shadow:0 2px 30px rgba(0,0,0,.4)}
+.hero h1 .glow{color:var(--ember-2)}
+.hero .sub{margin-top:20px;font-size:clamp(16px,2vw,20px);color:var(--cream);max-width:34ch;font-weight:300}
+.hero .hero-actions{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
+.scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;
+  font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ash);display:flex;flex-direction:column;align-items:center;gap:9px}
+.scroll-hint .line{width:1px;height:38px;background:linear-gradient(var(--ember),transparent);animation:drop 2s var(--ease) infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ============ generic section ============ */
+section{position:relative}
+.pad{padding:110px 0}
+.section-head{max-width:640px;margin-bottom:56px}
+.section-head h2{font-size:clamp(34px,5vw,60px);margin:16px 0 0}
+.section-head p{margin-top:18px;color:var(--ash);font-size:18px}
+
+/* reveal animation (masked, not plain fade) */
+.reveal{opacity:0;transform:translateY(34px);clip-path:inset(0 0 12% 0);transition:opacity .9s var(--ease),transform .9s var(--ease),clip-path .9s var(--ease)}
+.reveal.in{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* ============ STORY (rises over hero) ============ */
+.story{background:var(--cream);color:var(--char);margin-top:-46px;border-radius:36px 36px 0 0;
+  z-index:5;box-shadow:0 -34px 70px -30px rgba(0,0,0,.65);position:relative}
+.story .eyebrow{color:var(--ember)}
+.story-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.story h2{font-size:clamp(32px,4.6vw,56px);color:var(--char)}
+.story p{margin-top:20px;color:#5b5147;font-size:18px}
+.story-media{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/5}
+.story-media img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.stats{display:flex;gap:14px;margin-top:40px;flex-wrap:wrap}
+.stat{flex:1;min-width:120px;background:#fff;border:1px solid #e7dcc9;border-radius:16px;padding:22px 20px}
+.stat .num{font-family:var(--disp);font-weight:800;font-size:38px;color:var(--ember);line-height:1}
+.stat .lbl{margin-top:8px;font-size:13.5px;color:#7a6f63;letter-spacing:.02em}
+
+/* ============ PINNED SCROLL-TELLING: oak → dough → fire ============ */
+.tell{background:var(--char);position:relative}
+.tell-track{height:320vh;position:relative}
+.tell-sticky{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;overflow:hidden}
+.tell-media{position:relative;height:74vh;border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+.tell-media .frame{position:absolute;inset:0;opacity:0;transform:scale(1.08);transition:opacity .7s var(--ease),transform 1.1s var(--ease)}
+.tell-media .frame.on{opacity:1;transform:scale(1)}
+.tell-media .frame img{width:100%;height:100%;object-fit:cover}
+.tell-media::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 40%,rgba(21,15,12,.5))}
+.tell-copy{position:relative;min-height:210px}
+.tell-copy .step{position:absolute;inset:0;opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease);pointer-events:none}
+.tell-copy .step.on{opacity:1;transform:none;pointer-events:auto}
+.tell-copy .kicker{font-family:var(--disp);font-weight:800;font-size:15px;color:var(--ember-2);letter-spacing:.04em}
+.tell-copy h3{font-size:clamp(30px,4vw,50px);margin:14px 0 0}
+.tell-copy p{margin-top:16px;color:var(--ash);font-size:18px;max-width:40ch}
+.tell-prog{position:absolute;left:0;right:0;bottom:6vh;display:flex;gap:10px;justify-content:center;z-index:4}
+.tell-prog i{width:46px;height:4px;border-radius:2px;background:var(--line);overflow:hidden;position:relative}
+.tell-prog i b{position:absolute;inset:0;background:var(--ember);transform:scaleX(0);transform-origin:left;transition:transform .3s linear}
+
+/* ============ MENU ============ */
+.menu{background:var(--cream);color:var(--char)}
+.menu .section-head h2{color:var(--char)}
+.menu .section-head p{color:#6b6156}
+.menu-cols{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.menu-group h3{font-family:var(--disp);font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--ember);border-bottom:1px solid #e2d6c1;padding-bottom:12px}
+.dish{display:flex;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px dashed #e2d6c1}
+.dish .d-name{font-weight:600;font-size:18px;color:var(--char)}
+.dish .d-desc{font-size:14.5px;color:#7a6f63;margin-top:3px;font-weight:300}
+.dish .d-dot{flex:1;border-bottom:1px dotted #cdbfa9;transform:translateY(-4px)}
+.dish .d-price{font-family:var(--disp);font-weight:600;color:var(--oak);white-space:nowrap}
+.menu-note{margin-top:30px;font-size:13px;color:#8a7f72;font-style:italic}
+
+/* ============ GALLERY (parallax columns) ============ */
+.gallery{background:var(--char-2)}
+.g-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.g-col{display:flex;flex-direction:column;gap:18px;will-change:transform}
+.g-col figure{border-radius:16px;overflow:hidden;position:relative}
+.g-col img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.g-col figure:hover img{transform:scale(1.06)}
+
+/* ============ REVIEWS (slider) ============ */
+.reviews{background:var(--cream);color:var(--char)}
+.reviews .section-head h2{color:var(--char)}
+.rev-track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 22px;scrollbar-width:none}
+.rev-track::-webkit-scrollbar{display:none}
+.rev-card{flex:0 0 min(420px,86vw);scroll-snap-align:start;background:#fff;border:1px solid #e7dcc9;border-radius:20px;padding:30px;box-shadow:0 20px 50px -34px rgba(0,0,0,.35)}
+.stars{color:var(--ember);letter-spacing:3px;font-size:15px}
+.rev-card p{margin-top:14px;font-size:17px;color:#4c4339;font-weight:300}
+.rev-card .who{margin-top:18px;font-weight:600;color:var(--char)}
+.rev-card .when{font-size:13px;color:#9a8f81}
+.rev-nav{display:flex;gap:10px;margin-top:8px}
+.rev-nav button{width:46px;height:46px;border-radius:50%;border:1px solid #d8cab4;background:#fff;cursor:pointer;font-size:18px;color:var(--char);transition:.25s}
+.rev-nav button:hover{background:var(--ember);color:#fff;border-color:var(--ember)}
+.rev-agg{display:flex;align-items:center;gap:12px;margin-top:8px;color:#6b6156;font-size:14px}
+
+/* ============ VISIT (hours + map) ============ */
+.visit{background:var(--char)}
+.visit-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:stretch}
+.hours-card{background:var(--char-2);border:1px solid var(--line);border-radius:22px;padding:38px}
+.hours-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.hours-row .day{color:var(--ash)}
+.hours-row.today{color:var(--ember-2);font-weight:600}
+.visit-info{margin-top:26px;display:flex;flex-direction:column;gap:12px}
+.visit-info a{display:flex;align-items:center;gap:12px;color:var(--cream);font-size:15.5px}
+.visit-info a .ic{width:34px;height:34px;border-radius:9px;background:rgba(228,86,44,.14);display:grid;place-items:center;flex:none}
+.map-wrap{border-radius:22px;overflow:hidden;min-height:420px;border:1px solid var(--line)}
+.map-wrap iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(.2) contrast(1.05)}
+
+/* ============ LEAD FORM (events / catering) ============ */
+.lead{background:var(--cream);color:var(--char)}
+.lead-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
+.lead h2{font-size:clamp(32px,4.4vw,54px);color:var(--char)}
+.lead p{margin-top:16px;color:#6b6156;font-size:18px}
+.form{background:#fff;border:1px solid #e7dcc9;border-radius:22px;padding:34px;box-shadow:var(--shadow)}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:600;color:#5b5147;margin-bottom:7px;letter-spacing:.02em}
+.field input,.field textarea{width:100%;padding:13px 15px;border:1px solid #dccdb6;border-radius:11px;font-family:inherit;font-size:15px;background:#fdfaf3;color:var(--char);transition:border .25s,box-shadow .25s}
+.field input:focus,.field textarea:focus{outline:0;border-color:var(--ember);box-shadow:0 0 0 3px rgba(228,86,44,.14)}
+.field.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form .btn-ember{width:100%;justify-content:center;margin-top:6px}
+.form-msg{margin-top:14px;font-size:14.5px;font-weight:500;display:none}
+.form-msg.ok{display:block;color:#2f7d4f}
+.form-msg.err{display:block;color:#c0392b}
+
+/* ============ CLOSING CTA ============ */
+.cta{background:linear-gradient(160deg,var(--char-2),var(--char));text-align:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 50% 120%,rgba(228,86,44,.28),transparent 70%)}
+.cta .wrap{position:relative}
+.cta h2{font-size:clamp(36px,6vw,74px)}
+.cta p{margin-top:18px;color:var(--ash);font-size:19px}
+.cta .hero-actions{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ============ FOOTER ============ */
+footer{background:#0F0B09;color:var(--ash);padding:64px 0 120px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer h4{font-family:var(--disp);color:var(--cream);font-size:16px;margin-bottom:16px;letter-spacing:.02em}
+footer a{display:block;color:var(--ash);font-size:14.5px;padding:5px 0;transition:color .2s}
+footer a:hover{color:var(--ember-2)}
+.foot-bottom{border-top:1px solid var(--line);margin-top:44px;padding-top:24px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* ============ STICKY MOBILE CALL BAR ============ */
+.callbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;
+  grid-template-columns:repeat(3,1fr);background:rgba(21,15,12,.95);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line)}
+.callbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 0;font-size:11.5px;letter-spacing:.03em;color:var(--cream)}
+.callbar a span{font-size:18px}
+.callbar a.mid{background:var(--ember);color:#fff}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:900px){
+  .story-grid,.tell-sticky,.menu-cols,.visit-grid,.lead-grid{grid-template-columns:1fr}
+  .tell-track{height:auto}
+  .tell-sticky{position:relative;height:auto;padding:70px 0;gap:26px}
+  .tell-media{height:52vh}
+  .tell-copy{min-height:auto;position:relative}
+  .tell-copy .step{position:relative;opacity:1;transform:none;margin-bottom:18px}
+  .tell-copy .step:not(.on){display:none}
+  .tell-prog{display:none}
+  .g-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+  .nav-links{position:fixed;inset:0 0 0 auto;width:78%;max-width:320px;flex-direction:column;justify-content:center;
+    background:rgba(21,15,12,.98);backdrop-filter:blur(16px);padding:40px;gap:26px;transform:translateX(100%);transition:transform .4s var(--ease);z-index:65}
+  .nav-links.open{transform:none}
+  .nav-links a{font-size:20px}
+  .hamburger{display:flex;z-index:66}
+  .nav .nav-cta .btn{display:none}
+  .g-grid{grid-template-columns:1fr}
+  .field.two{grid-template-columns:1fr}
+  .callbar{display:grid}
+  footer{padding-bottom:96px}
+  .foot-grid{grid-template-columns:1fr}
+  .pad{padding:80px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;clip-path:none;transition:none}
+  .hero-img img,.story-media img,.g-col{transform:none!important}
+  .scroll-hint{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <a class="brand" href="#top"><span class="mark">🔥</span> Ember &amp; Oak</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#story">Our Fire</a>
+    <a href="#story-tell">The Craft</a>
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#visit">Visit</a>
+  </div>
+  <div class="nav-cta">
+    <a href="tel:+16125550142" class="btn btn-ghost">Call</a>
+    <a href="#lead" class="btn btn-ember">Book an Event</a>
+    <button class="hamburger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="hero-img" data-parallax="0.18">
+    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1900&q=80&auto=format&fit=crop" alt="Wood-fired pizza fresh from the oven at Ember & Oak" fetchpriority="high" />
+  </div>
+  <div class="hero-inner wrap">
+    <h1>Fire, flour &amp;<br /><span class="glow">good company.</span></h1>
+    <p class="sub">900° oak-fired pizza on 48-hour sourdough — in the heart of Minneapolis.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn btn-ember">See the Menu →</a>
+      <a href="#visit" class="btn btn-ghost">Find Us</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><span class="line"></span></div>
+</header>
+
+<!-- ============ STORY (rises over hero) ============ -->
+<section class="story pad" id="story">
+  <div class="wrap story-grid">
+    <div class="reveal">
+      <p class="eyebrow">Our Fire</p>
+      <h2>Born from a single oak-burning oven.</h2>
+      <p>We built Ember &amp; Oak around one belief: great pizza is patience plus heat. Our dough ferments for two full days, then meets a live oak fire that hits nine hundred degrees — a leopard-spotted crust in ninety seconds, chewy at the center, kissed with smoke at the edge.</p>
+      <p>Everything else is just as honest — San Marzano tomatoes, Wisconsin mozzarella, herbs from a rooftop two blocks away.</p>
+      <div class="stats">
+        <div class="stat"><div class="num" data-count="900" data-suffix="°">0</div><div class="lbl">Oak-fired heat</div></div>
+        <div class="stat"><div class="num" data-count="48" data-suffix="h">0</div><div class="lbl">Dough ferment</div></div>
+        <div class="stat"><div class="num" data-count="90" data-suffix="s">0</div><div class="lbl">Bake time</div></div>
+      </div>
+    </div>
+    <div class="story-media reveal d2" data-parallax="-0.06">
+      <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=1100&q=80&auto=format&fit=crop" alt="A wood-fired pizza in front of the glowing oak oven" />
+    </div>
+  </div>
+</section>
+
+<!-- ============ PINNED SCROLL-TELLING ============ -->
+<section class="tell" id="story-tell">
+  <div class="tell-track" id="tellTrack">
+    <div class="tell-sticky">
+      <div class="wrap" style="display:contents">
+        <div class="tell-media" style="margin-left:28px">
+          <div class="frame on" data-i="0"><img src="https://images.unsplash.com/photo-1587248720327-8eb72564be1e?w=1100&q=80&auto=format&fit=crop" alt="48-hour dough rolled by hand on a floured board" /></div>
+          <div class="frame" data-i="1"><img src="https://images.unsplash.com/photo-1593504049359-74330189a345?w=1100&q=80&auto=format&fit=crop" alt="A fresh slice pulled from the oven, cheese stretching" /></div>
+          <div class="frame" data-i="2"><img src="https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=1100&q=80&auto=format&fit=crop" alt="A finished margherita, blistered and steaming" /></div>
+        </div>
+        <div class="tell-copy" style="margin-right:28px">
+          <div class="step on" data-i="0"><div class="kicker">01 — The Dough</div><h3>It starts two days early.</h3><p>A 48-hour cold ferment, then every ball shaped by hand on a floured board — the patience a rushed dough can never fake.</p></div>
+          <div class="step" data-i="1"><div class="kicker">02 — The Fire</div><h3>Then 900° of live oak.</h3><p>One turn of the peel in the ember chamber and ninety seconds later it's out — leopard-charred, blistered, and bubbling.</p></div>
+          <div class="step" data-i="2"><div class="kicker">03 — The Table</div><h3>Steaming, in front of you.</h3><p>We run it straight from the oven to your table, while the crust is still whispering steam.</p></div>
+        </div>
+      </div>
+      <div class="tell-prog">
+        <i data-i="0"><b></b></i><i data-i="1"><b></b></i><i data-i="2"><b></b></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section class="menu pad" id="menu">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">The Menu</p>
+      <h2>Pulled straight from the fire.</h2>
+      <p>A short menu, done right. We change a pie or two with the seasons.</p>
+    </div>
+    <div class="menu-cols">
+      <div class="menu-group reveal">
+        <h3>Wood-Fired Pizzas</h3>
+        <div class="dish"><div><div class="d-name">Margherita DOP</div><div class="d-desc">San Marzano, fior di latte, basil, oak char</div></div><span class="d-dot"></span><span class="d-price">$17</span></div>
+        <div class="dish"><div><div class="d-name">Hot Honey Soppressata</div><div class="d-desc">Spicy salami, mozzarella, chili honey drizzle</div></div><span class="d-dot"></span><span class="d-price">$21</span></div>
+        <div class="dish"><div><div class="d-name">Charred Mushroom</div><div class="d-desc">Roasted cremini, taleggio, thyme, garlic cream</div></div><span class="d-dot"></span><span class="d-price">$20</span></div>
+        <div class="dish"><div><div class="d-name">The Oak &amp; Ash</div><div class="d-desc">Smoked mozzarella, caramelized onion, prosciutto</div></div><span class="d-dot"></span><span class="d-price">$23</span></div>
+      </div>
+      <div class="menu-group reveal d2">
+        <h3>To Start &amp; To Finish</h3>
+        <div class="dish"><div><div class="d-name">Wood-Roasted Olives</div><div class="d-desc">Citrus, rosemary, warm from the oven</div></div><span class="d-dot"></span><span class="d-price">$8</span></div>
+        <div class="dish"><div><div class="d-name">Little Gem Caesar</div><div class="d-desc">Grana padano, sourdough crumb, lemon</div></div><span class="d-dot"></span><span class="d-price">$12</span></div>
+        <div class="dish"><div><div class="d-name">Burrata &amp; Honey</div><div class="d-desc">Local honeycomb, grilled bread, olive oil</div></div><span class="d-dot"></span><span class="d-price">$15</span></div>
+        <div class="dish"><div><div class="d-name">Fire-Roasted Budino</div><div class="d-desc">Dark chocolate, sea salt, olive oil</div></div><span class="d-dot"></span><span class="d-price">$10</span></div>
+      </div>
+    </div>
+    <p class="menu-note reveal">Sample menu for demonstration — prices &amp; dishes are illustrative.</p>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery pad" id="gallery">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">The Room</p>
+      <h2>Where the fire lives.</h2>
+    </div>
+    <div class="g-grid">
+      <div class="g-col" data-parallax="0.05">
+        <figure><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=80&auto=format&fit=crop" alt="Fresh pizza" loading="lazy" /></figure>
+        <figure><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80&auto=format&fit=crop" alt="Dining room" loading="lazy" /></figure>
+      </div>
+      <div class="g-col" data-parallax="-0.08" style="margin-top:34px">
+        <figure><img src="https://images.unsplash.com/photo-1590947132387-155cc02f3212?w=800&q=80&auto=format&fit=crop" alt="Pizza slice" loading="lazy" /></figure>
+        <figure><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80&auto=format&fit=crop" alt="Warm interior" loading="lazy" /></figure>
+      </div>
+      <div class="g-col" data-parallax="0.03">
+        <figure><img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800&q=80&auto=format&fit=crop" alt="Pizza detail" loading="lazy" /></figure>
+        <figure><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80&auto=format&fit=crop" alt="Restaurant table" loading="lazy" /></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="reviews pad" id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Word of Mouth</p>
+      <h2>Regulars say it best.</h2>
+      <div class="rev-agg"><span class="stars">★★★★★</span> 4.9 · 312 reviews <em style="opacity:.7">(sample data)</em></div>
+    </div>
+    <div class="rev-track" id="revTrack">
+      <div class="rev-card"><div class="stars">★★★★★</div><p>"The crust. I don't know what sorcery happens in that oven but I've thought about it every day since."</p><div class="who">Mariah K.</div><div class="when">Local Guide · 2 weeks ago</div></div>
+      <div class="rev-card"><div class="stars">★★★★★</div><p>"Cozy, loud in the best way, and the hot honey soppressata is a religious experience. Book ahead on weekends."</p><div class="who">Devon R.</div><div class="when">4 weeks ago</div></div>
+      <div class="rev-card"><div class="stars">★★★★★</div><p>"We did a private event in the back room — the team ran fresh pizzas out for two hours and everyone still talks about it."</p><div class="who">Priya S.</div><div class="when">1 month ago</div></div>
+      <div class="rev-card"><div class="stars">★★★★☆</div><p>"Get the burrata and a glass of the red. Only knocking a star because I wanted a bigger dessert menu!"</p><div class="who">Tom H.</div><div class="when">1 month ago</div></div>
+    </div>
+    <div class="rev-nav">
+      <button id="revPrev" aria-label="Previous">←</button>
+      <button id="revNext" aria-label="Next">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISIT ============ -->
+<section class="visit pad" id="visit">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Come In</p>
+      <h2>Find the fire.</h2>
+    </div>
+    <div class="visit-grid">
+      <div class="hours-card reveal">
+        <div class="hours-row"><span class="day">Monday</span><span>Closed</span></div>
+        <div class="hours-row"><span class="day">Tuesday – Thursday</span><span>4 – 10 PM</span></div>
+        <div class="hours-row"><span class="day">Friday – Saturday</span><span>4 – 11 PM</span></div>
+        <div class="hours-row"><span class="day">Sunday</span><span>4 – 9 PM</span></div>
+        <div class="visit-info">
+          <a href="https://www.google.com/maps/dir/?api=1&destination=1200+Washington+Ave+S+Minneapolis+MN+55415" target="_blank" rel="noopener"><span class="ic">📍</span> 1200 Washington Ave S, Minneapolis, MN</a>
+          <a href="tel:+16125550142"><span class="ic">📞</span> (612) 555-0142</a>
+          <a href="sms:+16125550142"><span class="ic">💬</span> Text us for same-day seating</a>
+        </div>
+      </div>
+      <div class="map-wrap reveal d2">
+        <iframe src="https://www.google.com/maps?q=1200+Washington+Ave+S,+Minneapolis,+MN+55415&output=embed" loading="lazy" title="Ember & Oak location map"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEAD FORM ============ -->
+<section class="lead pad" id="lead">
+  <div class="wrap lead-grid">
+    <div class="reveal">
+      <p class="eyebrow">Private Events</p>
+      <h2>Host your night by the fire.</h2>
+      <p>Birthdays, rehearsal dinners, team nights — tell us the date and headcount and we'll send options within a day. The back room seats up to 40.</p>
+    </div>
+    <form class="form reveal d2" id="leadForm">
+      <div class="field two">
+        <div><label for="name">Name</label><input id="name" name="name" required placeholder="Your name" /></div>
+        <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" placeholder="(612) 555-0000" /></div>
+      </div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required placeholder="you@email.com" /></div>
+      <div class="field two">
+        <div><label for="date">Preferred date</label><input id="date" name="date" type="date" /></div>
+        <div><label for="guests">Guests</label><input id="guests" name="guests" type="number" min="1" placeholder="20" /></div>
+      </div>
+      <div class="field"><label for="msg">Anything else?</label><textarea id="msg" name="message" rows="3" placeholder="Occasion, questions, dietary needs…"></textarea></div>
+      <button type="submit" class="btn btn-ember">Request a Date</button>
+      <div class="form-msg" id="formMsg"></div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ CLOSING CTA ============ -->
+<section class="cta pad">
+  <div class="wrap">
+    <p class="eyebrow reveal">Tonight?</p>
+    <h2 class="reveal d1">Pull up a chair.</h2>
+    <p class="reveal d2">Walk-ins welcome. Weekends fill fast — call ahead and we'll hold a table by the oven.</p>
+    <div class="hero-actions reveal d3">
+      <a href="tel:+16125550142" class="btn btn-ember">Call (612) 555-0142</a>
+      <a href="#menu" class="btn btn-ghost">Browse the Menu</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top" style="margin-bottom:14px"><span class="mark">🔥</span> Ember &amp; Oak</a>
+        <p style="max-width:34ch;font-size:14.5px">Wood-fired pizza &amp; good company in the North Loop of Minneapolis. Live oak fire, 48-hour dough, honest ingredients.</p>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <a href="https://www.google.com/maps?q=1200+Washington+Ave+S,+Minneapolis,+MN+55415" target="_blank" rel="noopener">1200 Washington Ave S</a>
+        <a href="tel:+16125550142">(612) 555-0142</a>
+        <a href="sms:+16125550142">Text us</a>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#lead">Private Events</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Ember &amp; Oak · Fictional demo build</span>
+      <span>Design sample by Eli's agency</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ STICKY MOBILE CALL BAR ============ -->
+<div class="callbar">
+  <a href="tel:+16125550142"><span>📞</span>Call</a>
+  <a class="mid" href="sms:+16125550142"><span>💬</span>Text</a>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=1200+Washington+Ave+S+Minneapolis+MN+55415" target="_blank" rel="noopener"><span>📍</span>Directions</a>
+</div>
+
+<script>
+/* ============ single rAF-batched scroll engine ============ */
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var nav = document.getElementById('nav');
+  var parallax = [].slice.call(document.querySelectorAll('[data-parallax]'));
+  var tellTrack = document.getElementById('tellTrack');
+  var frames = [].slice.call(document.querySelectorAll('.tell-media .frame'));
+  var steps = [].slice.call(document.querySelectorAll('.tell-copy .step'));
+  var progs = [].slice.call(document.querySelectorAll('.tell-prog i b'));
+  var ticking = false, lastStep = -1;
+
+  function onScroll(){
+    var y = window.pageYOffset;
+    // nav solidify
+    if(y > 40) nav.classList.add('solid'); else nav.classList.remove('solid');
+
+    if(!reduce){
+      // parallax
+      for(var i=0;i<parallax.length;i++){
+        var el = parallax[i];
+        var r = el.getBoundingClientRect();
+        if(r.bottom < -200 || r.top > window.innerHeight+200) continue;
+        var speed = parseFloat(el.getAttribute('data-parallax'));
+        var mid = r.top + r.height/2 - window.innerHeight/2;
+        el.style.transform = 'translateY(' + (mid * speed) + 'px)';
+      }
+      // pinned scroll-telling progress
+      if(tellTrack){
+        var tr = tellTrack.getBoundingClientRect();
+        var total = tellTrack.offsetHeight - window.innerHeight;
+        var p = Math.min(1, Math.max(0, (-tr.top) / total));
+        var seg = Math.min(steps.length-1, Math.floor(p * steps.length));
+        // per-segment fill
+        for(var s=0;s<progs.length;s++){
+          var fill = Math.min(1, Math.max(0, p*steps.length - s));
+          progs[s].style.transform = 'scaleX(' + fill + ')';
+        }
+        if(seg !== lastStep){
+          lastStep = seg;
+          frames.forEach(function(f){ f.classList.toggle('on', +f.getAttribute('data-i')===seg); });
+          steps.forEach(function(st){ st.classList.toggle('on', +st.getAttribute('data-i')===seg); });
+        }
+      }
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ ticking = true; requestAnimationFrame(onScroll); }
+  }, {passive:true});
+  onScroll();
+
+  /* ============ reveal on view ============ */
+  var revs = [].slice.call(document.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:0.16});
+    revs.forEach(function(el){ io.observe(el); });
+  } else { revs.forEach(function(el){ el.classList.add('in'); }); }
+
+  /* ============ count-up stats ============ */
+  var counts = [].slice.call(document.querySelectorAll('[data-count]'));
+  var cio = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var el = e.target, target = +el.getAttribute('data-count'), suf = el.getAttribute('data-suffix')||'', t0=null;
+      function step(ts){ if(!t0)t0=ts; var k=Math.min(1,(ts-t0)/1100);
+        el.textContent = Math.round(target*(1-Math.pow(1-k,3))) + suf;
+        if(k<1) requestAnimationFrame(step); }
+      requestAnimationFrame(step); cio.unobserve(el);
+    });
+  }, {threshold:0.6});
+  counts.forEach(function(el){ cio.observe(el); });
+
+  /* ============ mobile nav ============ */
+  var burger = document.getElementById('burger'), links = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){ links.classList.toggle('open'); });
+  links.addEventListener('click', function(e){ if(e.target.tagName==='A') links.classList.remove('open'); });
+
+  /* ============ reviews slider ============ */
+  var track = document.getElementById('revTrack');
+  function scrollByCard(dir){ var card=track.querySelector('.rev-card'); var w=card.offsetWidth+22; track.scrollBy({left:dir*w,behavior:'smooth'}); }
+  document.getElementById('revNext').addEventListener('click', function(){ scrollByCard(1); });
+  document.getElementById('revPrev').addEventListener('click', function(){ scrollByCard(-1); });
+
+  /* ============ lead form → FormSubmit AJAX ============ */
+  var form = document.getElementById('leadForm'), msg = document.getElementById('formMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    msg.className='form-msg'; msg.textContent='';
+    var btn = form.querySelector('button'); btn.textContent='Sending…'; btn.disabled=true;
+    var data = {}; new FormData(form).forEach(function(v,k){ data[k]=v; });
+    data._subject = 'Ember & Oak — private event inquiry';
+    fetch('https://formsubmit.co/ajax/yayawatson@gmail.com', {
+      method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify(data)
+    }).then(function(r){ return r.json(); }).then(function(res){
+      if(res.success === 'true' || res.success === true){
+        form.reset(); msg.className='form-msg ok'; msg.textContent='Thanks! We got it — expect options within a day.';
+      } else { throw new Error('fail'); }
+    }).catch(function(){
+      msg.className='form-msg err'; msg.textContent='Something went wrong — call us at (612) 555-0142 and we’ll sort it.';
+    }).finally(function(){ btn.textContent='Request a Date'; btn.disabled=false; });
+  });
+})();
+</script>
+</body>
+</html>
